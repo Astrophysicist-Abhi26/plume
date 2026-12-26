@@ -1,0 +1,10 @@
+Research background used to compare postings with his work. No contact details or marks here: this repository is public.
+
+BS-MS student in biology at an Indian institute, finishing in 2027, looking for a PhD position in neuroscience.
+Systems neuroscience, sensory neuroscience, olfaction, olfactory bulb, mitral cells, odour stimuli, airflow and air pressure, mechanosensation, mechanosensitive ion channels, multimodal stimuli, multisensory integration,
+sensory processing, mouse behaviour, rodent behaviour, head-fixed behaviour, training mice, licking, breathing and sniffing, respiration recordings, signal processing, filtering and analysis of physiological signals, neural circuits, learning.
+Mouse handling, animal training, perfusion, immunohistochemistry, histology, fly handling, high-speed videography, behavioural assays.
+Insect behaviour: feeding assays, floral exploration, proboscis movements of butterflies, visual patterns, pollinators, neuroethology, motion tracking.
+Cell migration, random walk simulation, mechanobiology, micropatterning, adhesion, cell shape, cytoskeleton. Evolutionary biology, healthspan, ageing, Drosophila, population biology.
+Python, NumPy, pandas, SciPy, Matplotlib, MATLAB, NeuroKit2, Streamlit dashboards, data analysis, deep learning, convolutional neural network, image classification, video processing, statistical learning, bioinformatics, DNA and histone simulation.
+Coursework: neurobiology, animal physiology, animal behaviour, genetics, genome biology, epigenetics, developmental biology, cellular biophysics, mathematical and computational biology, immunology, ecology and evolution.

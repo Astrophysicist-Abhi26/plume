@@ -1,0 +1,9 @@
+# Plume: who this site is for and which position types it keeps.
+title: Plume
+person: Sumit                 # first name only, because the site is public
+first_name: Sumit
+tagline: PhD positions, research posts, internships and events for a neuroscience student who studies smell, airflow and behaviour
+cv: cv/sumit.txt
+portrait: sumit.svg           # cartoon avatar in docs/, drawn by tools/make_avatar.py; leave empty to show the olfactory bulb alone
+# Position types thrown away before ranking (he finishes a BS-MS in 2027). Allowed: phd, project, internship, fellowship, scientist, other, postdoc, faculty
+drop_kinds: [postdoc, faculty]

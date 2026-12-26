@@ -1,0 +1,105 @@
+# Plume: job boards and feeds. One entry = one source = one line in the site's "Sources" tab.
+#
+# type
+#   fens            FENS job market (table, then each advert's own page)
+#   worldwide_jobs  World Wide neuroscience jobs (plain pages only; robots.txt forbids the search URLs)
+#   rss             RSS or Atom feed. parser = madgex | mpg | jobrxiv | labelled | wordpress | generic
+#                   A URL containing {q} is fetched once per `queries` entry.
+#   links           a page listing links to job pages; href = regex for those links
+#   euraxess        kept in the code, but EURAXESS refuses automated readers, so it is only linked in "Search elsewhere"
+#
+# min_expected  the Sources tab turns amber below this many postings.  enabled: false  parks a source.
+# FindAPhD, EURAXESS, Academic Positions, LinkedIn and NCBS do not want automated readers: see "Search elsewhere".
+sources:
+- name: FENS job market
+  type: fens
+  group: Neuroscience boards
+  url: https://www.fens.org/careers/job-market
+  max_pages: 4
+  topics: [neuro.general]
+  min_expected: 10
+  verified: 2026-12 — list and advert pages read live
+- name: World Wide neuroscience jobs
+  type: worldwide_jobs
+  group: Neuroscience boards
+  url: https://www.world-wide.org/neuro/jobs
+  topics: [neuro.general]
+  min_expected: 5
+  verified: 2026-12 — page read live; robots.txt allows it
+- name: Nature Careers
+  type: rss
+  parser: madgex
+  group: Science boards
+  url: https://www.nature.com/naturecareers/jobsrss/?keywords={q}
+  queries: [PhD neuroscience, PhD sensory neuroscience, PhD olfaction, doctoral researcher neuroscience, PhD behaviour insects, PhD biophysics cell migration, PhD ageing Drosophila, research assistant neuroscience, internship neuroscience]
+  min_expected: 10
+  verified: 2026-12 — the same feed runs daily in Chrysalis, with other keywords
+- name: Science Careers (AAAS)
+  type: rss
+  parser: madgex
+  group: Science boards
+  url: https://jobs.sciencecareers.org/jobsrss/?keywords={q}
+  queries: [PhD neuroscience, research assistant neuroscience, neurobiology technician, PhD position biology]
+  min_expected: 5
+  verified: 2026-11 — the same feed runs in Chrysalis
+- name: Times Higher Education Jobs
+  type: rss
+  parser: madgex
+  group: Science boards
+  url: https://www.timeshighereducation.com/unijobs/jobsrss/?keywords={q}
+  queries: [PhD neuroscience, PhD studentship biology, research assistant neuroscience]
+  min_expected: 3
+  verified: 2026-11 — the same feed runs in Chrysalis
+- name: Max Planck Society
+  type: rss
+  parser: mpg
+  group: Science boards
+  url: https://www.mpg.de/feeds/jobs.rss
+  country: DE
+  sector: academic
+  min_expected: 3
+  verified: 2026-12 — the same feed runs daily in Chrysalis
+- name: jobRxiv
+  type: rss
+  parser: jobrxiv
+  group: Science boards
+  url: https://jobrxiv.org/?feed=job_feed&posts_per_page=50&search_keywords={q}
+  queries: [PhD neuroscience, PhD sensory, PhD olfaction, PhD behavior, PhD mechanobiology, research assistant neuroscience, internship neuroscience]
+  min_expected: 5
+  verified: 2026-11 — the same feed runs in Chrysalis
+- name: jobs.ac.uk, biological sciences
+  type: rss
+  parser: labelled
+  group: Science boards
+  url: https://www.jobs.ac.uk/jobs/biological-sciences/?format=rss
+  country: GB
+  min_expected: 5
+  verified: partly — runs in Chrysalis
+- name: SciLifeLab careers (Sweden)
+  type: links
+  group: Science boards
+  url: https://www.scilifelab.se/career/
+  href: scilifelab\.se/career/[^/?#]+/?$
+  org: SciLifeLab
+  country: SE
+  min_expected: 0
+  verified: 2026-11 — runs in Chrysalis
+- name: IndiaBioscience jobs
+  type: links
+  group: India
+  url: https://indiabioscience.org/jobs
+  href: indiabioscience\.org/orgs/[^/]+/jobs/[^/?#]+
+  org_from_href: /orgs/([^/]+)/jobs
+  country: IN
+  topics: [life.general]
+  keep_untagged: true
+  min_expected: 3
+  verified: 2026-12 — runs daily in Chrysalis
+- name: Biotecnika research jobs (India)
+  type: rss
+  parser: wordpress
+  group: India
+  url: https://www.biotecnika.org/category/jobs/feed/
+  country: IN
+  min_expected: 3
+  verified: partly — runs in Chrysalis

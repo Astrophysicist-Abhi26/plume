@@ -1,0 +1,298 @@
+# Standing programmes worth applying to directly. Shown in the "Programmes" tab.
+#   kind      phd | labs (groups to write to) | internship | fellowship (money and scholarships)
+#   windows   [{label, opens, deadline, checked}] only when the date was read on the page linked here, or on the official site
+#   verified  true when the page and summary were checked. Everything else links to the official page and says so.
+#   final     true when the page says that students who have not finished their degree can apply
+programmes:
+# ── PhD programmes, open or opening soon ───────────────────────────────────
+- id: indp
+  kind: phd
+  name: International Neuroscience Doctoral Programme (INDP)
+  funder: Champalimaud Foundation, Lisbon
+  region: europe
+  length: Up to 5.5 years, fully funded
+  url: https://fchampalimaud.org/champalimaud-research/education/indp
+  who: A Master's or a bachelor's of four years or more, finished by the time classes start in September 2027. CV, motivation letter and recommendation letters. No exam score is listed.
+  fit: Systems neuroscience with behaviour at its core, and three six-week lab rotations before choosing a lab. Results in March 2027.
+  final: true
+  windows: [{label: Classes from September 2027, opens: 2026-11-16, deadline: 2026-12-30, checked: 2026-12-26}]
+  verified: true
+- id: leeds-olfaction
+  kind: phd
+  name: "PhD project: Learning-induced tuning of olfactory circuits"
+  funder: University of Leeds, Yorkshire Bioscience DTP
+  region: europe
+  length: 4 years, October 2027
+  url: https://www.findaphd.com/phds/project/learning-induced-tuning-of-olfactory-circuits/?p200926
+  who: Students worldwide who have, or expect, at least an upper second-class degree or equivalent. The studentships are competitive, and only a few cover international fees.
+  fit: Imaging the olfactory bulb of mice while they learn odours, with behaviour and modelling. This is the closest advert to your thesis. Write to Jamie Johnston before the form. Up to two DTP projects per person.
+  final: true
+  windows: [{label: Expression of interest, deadline: 2027-01-06, checked: 2026-12-26}]
+  verified: true
+- id: ista
+  kind: phd
+  name: ISTA Graduate School
+  funder: Institute of Science and Technology Austria, Klosterneuburg
+  region: europe
+  length: Starts 15 September 2027
+  url: https://phd.pages.ist.ac.at/apply/
+  who: Bachelor's or Master's students in any natural science. Closes at 3 pm Vienna time; referees have until 12 January.
+  fit: One application covers neuroscience, evolution, cell biology and data science, with rotations before you choose a group. ISTA has groups in neuroscience, evolution and cell migration, so three of your projects fit.
+  final: true
+  windows: [{label: 2027 intake, deadline: 2027-01-08, checked: 2026-12-26}]
+  verified: true
+- id: sussex
+  kind: phd
+  name: Sussex Neuroscience 4-year PhD
+  funder: University of Sussex, Brighton
+  region: europe
+  length: 4 years, September 2027
+  url: https://www.sussex.ac.uk/research/centres/sussex-neuroscience/phd/4yearphd/applying
+  who: Any nationality, with fees and a stipend covered. The advert asks for a first or upper second-class degree or an equivalent, so check how your marks convert first.
+  fit: Sensory neuroscience and the circuits of behaviour, including insects, with rotations in the first year.
+  windows: [{label: September 2027 entry, opens: 2026-11-02, deadline: 2027-01-11, checked: 2026-12-26}]
+  verified: true
+- id: plon
+  kind: phd
+  name: IMPRS for Evolutionary Biology
+  funder: Max Planck Institute for Evolutionary Biology, Plön
+  region: europe
+  length: Starts September 2027
+  url: https://www.evolbio.mpg.de/3017297/application
+  who: Master's degree finished before the start. Six projects are on offer this round.
+  fit: For the evolution and healthspan side of your CV.
+  final: true
+  windows: [{label: 2027 call, deadline: 2027-01-10, checked: 2026-12-26}]
+  verified: true
+- id: gottingen
+  kind: phd
+  name: Neurosciences MSc/PhD programme (IMPRS)
+  funder: University of Göttingen and Max Planck Society
+  region: europe
+  url: https://uni-goettingen.de/en/application/665828.html
+  who: A bachelor's or equivalent, or 120 credits at the time of application, in biology, physics or a related subject. Two letters must arrive by 17 January.
+  fit: A classic systems-neuroscience school. The first year is taught, and strong students move straight to the PhD. You name up to five groups in the form.
+  final: true
+  windows: [{label: October 2027 start, deadline: 2027-01-15, checked: 2026-12-26}]
+  verified: true
+- id: centuri
+  kind: phd
+  name: CENTURI PhD positions
+  funder: Turing Centre for Living Systems, Marseille
+  region: europe
+  url: https://centuri-livingsystems.org
+  who: Check each project for its own rules. A neuroscience project, on fronto-parietal dynamics, was listed with a deadline of 12 February 2027.
+  fit: Biology with physics and computing, which suits your cell-migration simulations.
+  verified: false
+- id: epfl
+  kind: phd
+  name: EPFL Doctoral Programme in Neuroscience (EDNE)
+  funder: EPFL, Lausanne
+  region: europe
+  url: https://www.epfl.ch/education/phd/edne-neuroscience/edne-how-to-apply/
+  who: Two rounds a year. A Master's degree is the usual entry, so check the page for the documents.
+  fit: Strong in sensory processing in behaving mice. Name the labs you would like to join.
+  windows: [{label: Spring round, deadline: 2027-03-31, checked: 2026-12-26}]
+  verified: true
+- id: znz
+  kind: phd
+  name: Neuroscience Center Zurich PhD programme
+  funder: University of Zurich and ETH Zurich
+  region: europe
+  url: https://www.neuroscience.uzh.ch/en/education/application.html
+  who: Applications go through the Life Science Zurich Graduate School. Interviews are on 22 to 25 June 2027.
+  fit: The deadline is late enough to include your finished thesis results.
+  windows: [{label: Summer round, deadline: 2027-05-01, checked: 2026-12-26}]
+  verified: true
+- id: neuroschool
+  kind: phd
+  name: NeuroMarseille PhD contracts for international students
+  funder: NeuroSchool, Aix-Marseille University
+  region: europe
+  url: https://neuro-marseille.org/en/Calls/
+  who: Students with a Master's from outside France. The 2027 call was not posted on 26 December; last year's page is there to read.
+  fit: Made for applicants like you. Look again in January.
+  verified: true
+- id: jena
+  kind: phd
+  name: IMPRS on Chemical Ecology
+  funder: Max Planck Institute for Chemical Ecology, Jena
+  region: europe
+  url: https://www.ice.mpg.de/296548/current-call
+  who: This year's call ran from 20 October to 30 November 2026. The next one should open in autumn 2027.
+  fit: Insect olfaction and behaviour, so both your butterflies and your odours. Write to groups before the next call.
+  verified: true
+- id: vib
+  kind: phd
+  name: VIB and KU Leuven neuroscience PhD call
+  funder: VIB-KU Leuven Center for Brain & Disease Research and NERF
+  region: europe
+  url: https://vib.be/en
+  who: The last call closed on 30 October 2026. The next one is likely in autumn 2027.
+  fit: NERF does circuit neuroscience with Neuropixels and behaving mice.
+  verified: false
+- id: oist-phd
+  kind: phd
+  name: OIST PhD programme
+  funder: Okinawa Institute of Science and Technology, Japan
+  region: asia-pacific
+  url: https://www.oist.jp/admissions
+  who: Bachelor's or Master's from any country. The last round closed in mid-November 2026.
+  fit: Fully funded, taught in English, with rotations, and strong in sensory neuroscience and behaviour. The internship below is a common way in.
+  verified: false
+# ── PhD in India ───────────────────────────────────────────────────────────
+- id: nbrc
+  kind: phd
+  name: NBRC PhD and integrated programmes
+  funder: National Brain Research Centre, Manesar
+  region: india
+  url: https://www.nbrc.ac.in/admission
+  who: Two rounds a year. The last closed on 22 November 2026, and last spring's closed on 4 May. A national credential such as JRF or INSPIRE is asked for.
+  fit: India's dedicated neuroscience institute.
+  verified: true
+- id: iiser-pune
+  kind: phd
+  name: IISER Pune PhD in Biology
+  funder: IISER Pune
+  region: india
+  url: https://www.iiserpune.ac.in
+  who: The window for the August intake usually opens in spring. Read the rule for BS-MS students and national exams on the page.
+  fit: You already know the labs and the mouse facility.
+  verified: false
+- id: jgeebils
+  kind: phd
+  name: "JGEEBILS: NCBS, TIFR, InStem, NBRC and others"
+  funder: Joint life-science entrance
+  region: india
+  url: https://jgeebils.ncbs.res.in
+  who: The entrance exam for many life-science institutes. Applications for the 2027 exam have closed, so the next form is expected in autumn 2027.
+  fit: Opens the most Indian doors with one exam. NCBS has olfaction and insect-behaviour groups.
+  verified: false
+- id: iisc-neuro
+  kind: phd
+  name: IISc PhD, Centre for Neuroscience and Biological Sciences
+  funder: Indian Institute of Science, Bengaluru
+  region: india
+  url: https://admissions.iisc.ac.in
+  who: The main call for August usually opens in spring. A valid national exam score is normally needed.
+  fit: Systems and sensory neuroscience, close to CeNS and NCBS seminars.
+  verified: false
+# ── Labs to write to ───────────────────────────────────────────────────────
+- id: spehr
+  kind: labs
+  name: Chemosensation Laboratory (Marc Spehr)
+  funder: RWTH Aachen University, Germany
+  region: europe
+  url: https://sensorik.rwth-aachen.de/openings/
+  who: The lab says that it seldom advertises PhD positions and asks people to get in touch directly.
+  fit: Physiology of the mouse chemical senses, and part of a graduate school on multisensory processing.
+  verified: true
+- id: ackels
+  kind: labs
+  name: Sensory Dynamics and Behaviour (Tobias Ackels)
+  funder: University Hospital Bonn, Germany
+  region: europe
+  url: https://www.ukbonn.de
+  who: Search for the group by name and send a short e-mail with your CV and one figure from your thesis.
+  fit: How mice use fast changes in odour plumes. Odour and airflow meet here, just as in your project.
+  verified: false
+- id: johnston
+  kind: labs
+  name: Johnston Lab
+  funder: University of Leeds, UK
+  region: europe
+  url: https://johnstonlab.org/
+  who: Contact Jamie Johnston about the project above, or about other funding.
+  fit: How the olfactory bulb recognises an odour at any strength.
+  verified: true
+- id: indp-labs
+  kind: labs
+  name: INDP faculty labs
+  funder: Champalimaud Research, Lisbon
+  region: europe
+  url: https://fchampalimaud.org/champalimaud-research/education/indp
+  who: Seventeen groups and five affiliated ones. Name two or three of them in the motivation letter.
+  fit: Look at systems neuroscience, learning, neuroethology and mathematics of behaviour.
+  verified: true
+# ── Internships and training stays ─────────────────────────────────────────
+- id: riken
+  kind: internship
+  name: RIKEN CBS Summer Program 2027
+  funder: RIKEN Center for Brain Science, Wako, Japan
+  region: asia-pacific
+  length: 8 June to 5 August (lab) or 5 to 9 July (lectures)
+  url: https://cbs.riken.jp/en/summer/apply.html
+  who: Closes at 9 am Japan time on 8 January, which is 5.30 am in India. Late forms are not accepted. Some financial support is possible.
+  fit: Plan A is two months inside a neuroscience lab, right after your thesis.
+  windows: [{label: Summer 2027, opens: 2026-11-09, deadline: 2027-01-08, checked: 2026-12-26}]
+  verified: true
+- id: flatiron
+  kind: internship
+  name: Flatiron CCN Summer Pre-Doctoral Researcher
+  funder: Center for Computational Neuroscience, New York
+  region: north-america
+  url: https://www.simonsfoundation.org/flatiron/careers/
+  who: A 15 January 2027 deadline was listed on World Wide. Check who can apply and the visa rules on the Foundation's page.
+  fit: Computational work on neural data. Shows a PhD committee that you can analyse as well as record.
+  verified: false
+- id: oist-intern
+  kind: internship
+  name: OIST Research Internship
+  funder: Okinawa Institute of Science and Technology, Japan
+  region: asia-pacific
+  length: 4 to 6 months
+  url: https://www.oist.jp/admissions
+  who: Students and recent graduates. The round for October 2027 to March 2028 is reported to close on 15 April 2027, so confirm it on the page.
+  fit: Fills the gap if a PhD starts in 2028, and leads to PhD applications there.
+  final: true
+  verified: false
+- id: ista-intern
+  kind: internship
+  name: ISTA scientific internships
+  funder: Institute of Science and Technology Austria
+  region: europe
+  url: https://phd.pages.ist.ac.at/scientific-internships/
+  who: Students or graduates with a Bachelor's or Master's, all year round. Write to the group leader first. The separate summer programme is paused for 2027.
+  fit: A way to test a lab before the next PhD round.
+  final: true
+  verified: true
+- id: camp
+  kind: internship
+  name: CAMP summer school, IISER Pune
+  funder: Computational Approaches to Memory and Plasticity
+  region: india
+  length: About two weeks in July
+  url: https://campiiser.com/
+  who: Final-year undergraduates and Master's students could apply in 2026, when it ran from 2 to 16 July and closed on 7 May. The 2027 dates are not out.
+  fit: Computational neuroscience with good teachers, on your own campus. Look again in March.
+  final: true
+  verified: true
+# ── Money ──────────────────────────────────────────────────────────────────
+- id: ibro
+  kind: fellowship
+  name: IBRO Neuroscience Training Grants
+  funder: International Brain Research Organization
+  region: global
+  url: https://ibro.org/grant/neuroscience-training-grants/
+  who: Support for attending courses between 1 June and 31 December 2027. Read who is eligible on the page.
+  fit: Can pay for a summer school such as TENSS or CAJAL.
+  windows: [{label: Courses from June to December 2027, opens: 2027-02-15, deadline: 2027-03-31, checked: 2026-12-26}]
+  verified: true
+- id: fens-grants
+  kind: fellowship
+  name: FENS grants and stipends
+  funder: Federation of European Neuroscience Societies
+  region: europe
+  url: https://www.fens.org/careers/grants-and-stipends
+  who: Stipends for schools and meetings. Conditions differ by grant.
+  fit: Look here before paying for any FENS event.
+  verified: false
+- id: daad
+  kind: fellowship
+  name: DAAD scholarships for Indian students
+  funder: German Academic Exchange Service
+  region: europe
+  url: https://www.daad.in
+  who: Doctoral and research-stay grants with separate rules and yearly dates.
+  fit: Helps with Aachen, Bonn, Göttingen or Jena if a group likes you but has no money.
+  verified: false

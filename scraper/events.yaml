@@ -1,0 +1,143 @@
+# Plume: where events come from, and meetings added by hand.
+#
+# kind  worldwide | indiabioscience | fens_calendar | researchseminars | ml_schools | ical | google_calendar | indico | listing
+# declared: [neuroscience]   everything here is neuroscience, so untagged events are kept too
+# Test one source:  python scraper/doctor.py --only "World Wide"
+
+sources:
+  - {name: World Wide neuroscience conferences, kind: worldwide, group: "Events · neuroscience", url: "https://www.world-wide.org/neuro/conferences", type: conference,
+     declared: [neuroscience], min_expected: 5, verified: "2026-12 — page read live; robots.txt allows it"}
+  - {name: World Wide neuroscience workshops and courses, kind: worldwide, group: "Events · neuroscience", url: "https://www.world-wide.org/neuro/workshops", type: workshop,
+     declared: [neuroscience], min_expected: 3, verified: "2026-12 — page read live; robots.txt allows it"}
+  - {name: FENS calendar, kind: fens_calendar, group: "Events · neuroscience", url: "https://www.fens.org/news-activities/fens-and-societies-calendar-list", max_pages: 4,
+     declared: [neuroscience], min_expected: 5, verified: "2026-12 — list view read live"}
+  - {name: IndiaBioscience events, kind: indiabioscience, group: "Events · India", url: "https://indiabioscience.org/events", min_expected: 1,
+     verified: "2026-12 — page read live"}
+  - {name: Biology talks online (researchseminars.org), kind: researchseminars, group: "Events · talks", url: "https://researchseminars.org", min_expected: 0,
+     verified: "2026-12 — the same reader runs daily in Filament, with other topics"}
+  - {name: ICTS Bengaluru programmes, kind: listing, group: "Events · India", url: "https://www.icts.res.in/current-and-upcoming-events", location: "ICTS, Bengaluru, India",
+     href_filter: "/(program|discussion-meeting|event|lectures|school|summer-course)/", min_expected: 0, verified: "2026-12 — runs daily in Filament"}
+  - {name: Machine learning summer schools, kind: ml_schools, group: "Events · AI", url: "https://raw.githubusercontent.com/sshkhr/awesome-mlss/master/site/_data/summerschools.yml", min_expected: 0,
+     verified: "2026-12 — runs daily in Filament"}
+
+# Checked by hand. `why` is shown on the card; `checked` is the day the page was read.
+curated:
+  - title: "SNPN Annual Meeting: Neuroendocrinology, signals, circuits and behaviour"
+    type: conference
+    url: https://snpnindia.org/events
+    location: IISER Pune, India
+    start: 2027-01-14
+    end: 2027-01-17
+    why: On your own campus. Meet the speakers even if registration has closed.
+    checked: 2026-12-26
+  - title: "Subcortical Sensory Circuits 2027"
+    type: conference
+    url: https://www.subcortical2027.com/
+    location: Trieste, Italy (hybrid)
+    online: true
+    start: 2027-02-09
+    end: 2027-02-12
+    why: Sensory processing below the cortex. Registration closed on 24 December, so ask about online access.
+    checked: 2026-12-26
+  - title: "International Society for Developmental Neuroscience meeting (ISDN 2027)"
+    type: conference
+    url: https://www.isdnsociety.org/conferences/isdn-2027/overview
+    location: JNCASR, Bengaluru, India
+    start: 2027-02-01
+    end: 2027-02-05
+    why: A large international neuroscience meeting in India. Poster abstracts have closed; check whether you can still attend.
+    checked: 2026-12-26
+  - title: "M2T2 2027: Molecular Motors, Tracks and Transport"
+    type: conference
+    url: https://www.m2t22027.com/
+    location: Ahmedabad, India
+    start: 2027-01-27
+    end: 2027-01-30
+    why: Cytoskeleton and cell movement, for the cell-migration side of your work.
+    checked: 2026-12-26
+  - title: "AChemS 2027: Association for Chemoreception Sciences, 49th meeting"
+    type: conference
+    url: https://achems.org/2027/abstracts.php
+    location: St. Pete Beach, Florida, United States
+    start: 2027-04-28
+    end: 2027-05-01
+    deadline: 2027-01-12
+    deadline_label: Abstracts by
+    why: The main meeting on smell and taste. An abstract needs a member as sponsor, so ask your supervisor this week.
+    checked: 2026-12-26
+  - title: "FENS Regional Meeting 2027"
+    type: conference
+    url: https://frm2027.org/homepage
+    location: Istanbul, Türkiye
+    start: 2027-05-26
+    end: 2027-05-29
+    deadline: 2027-01-21
+    deadline_label: Abstracts by
+    why: Europe's general neuroscience meeting this year, with early registration and grants until 7 February.
+    checked: 2026-12-26
+  - title: "ECRO 2027: European Chemoreception Research Organization congress"
+    type: conference
+    url: https://www.ecro2027.org/abstracts/
+    location: Stockholm, Sweden
+    start: 2027-09-14
+    end: 2027-09-17
+    deadline: 2027-05-14
+    deadline_label: Abstracts by
+    why: European olfaction labs in one place. Abstracts open on 8 March, when your thesis results should be ready.
+    checked: 2026-12-26
+  - title: "TENSS 2027: Transylvanian Experimental Neuroscience Summer School"
+    type: school
+    url: https://ibro.org/training-opportunity/romania2027/
+    location: Pike Lake, Romania
+    start: 2027-06-01
+    end: 2027-06-21
+    deadline: 2027-03-07
+    deadline_label: Apply by
+    why: Build and run systems-neuroscience rigs for three weeks. Applications open on 15 January.
+    checked: 2026-12-26
+  - title: "CAJAL course: NeuroAI"
+    type: school
+    url: https://cajal-training.org/
+    location: Champalimaud, Lisbon, Portugal
+    start: 2027-07-05
+    end: 2027-07-23
+    why: Computation and experiments together, at the institute that runs the INDP.
+    checked: 2026-12-26
+  - title: "CAJAL course: Neurobiology of Pain and Touch"
+    type: school
+    url: https://cajal-training.org/
+    location: Bordeaux, France
+    start: 2027-11-15
+    end: 2027-12-03
+    why: Touch and mechanosensation, close to the airflow side of your work.
+    checked: 2026-12-26
+  - title: "CAJAL course: Advanced Imaging Techniques"
+    type: school
+    url: https://cajal-training.org/
+    location: Bordeaux, France
+    start: 2027-03-30
+    end: 2027-04-16
+    deadline: 2027-01-03
+    deadline_label: Apply by
+    why: Three weeks at the microscope. It falls inside your thesis months, so ask your supervisor first.
+    checked: 2026-12-26
+  - title: "FENS–Chen Institute–NeuroLéman Summer School 2027"
+    type: school
+    url: https://www.fens.org/careers/training-activities
+    location: Zurich, Switzerland
+    start: 2027-09-20
+    end: 2027-09-24
+    deadline: 2027-04-23
+    deadline_label: Apply by
+    why: Applications open on 3 March 2027.
+    checked: 2026-12-26
+  - title: "ArBEN: Arduino for behavioural and experimental neuroscience"
+    type: workshop
+    url: https://www.world-wide.org/neuro/workshops
+    location: Barcelona, Spain
+    start: 2027-02-03
+    end: 2027-02-05
+    deadline: 2026-12-29
+    deadline_label: Apply by
+    why: Building lick and airflow rigs with a microcontroller, which is what a mouse behaviour lab needs.
+    checked: 2026-12-26

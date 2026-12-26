@@ -1,0 +1,37 @@
+# Plume: institute notice pages, read by the generic extractor (sources_web.py). A line is kept when a link and its
+# row look like a job notice. NCBS put a bot check in front of its job portal, so it is linked in "Search elsewhere" instead.
+# Test them:  python scraper/doctor.py --only IISc
+sources:
+  - name: IISc contract and project staff
+    url: https://www.iisc.ac.in/careers/contract-project-staff
+    group: India
+    org: Indian Institute of Science (IISc)
+    location: Bengaluru, India
+    country: IN
+    title_cells: 2
+    skip_if: "\\bClosed\\b"
+    include: "bio|neuro|molecul|life|cell|ecolog|genet|physiolog|behavio|brain"
+    topics: [life.general]
+    keep_untagged: true
+    min_expected: 0
+    verified: "2026-11 — table seen live; runs in Chrysalis"
+  - name: THSTI Faridabad, current openings
+    url: https://thsti.res.in/public/en/Jobs
+    group: India
+    org: Translational Health Science and Technology Institute (THSTI)
+    location: Faridabad, India
+    country: IN
+    topics: [life.general]
+    keep_untagged: true
+    min_expected: 0
+    verified: "2026-11 — list seen live; runs in Chrysalis"
+  - name: IISER Pune project positions
+    url: https://www.iiserpune.ac.in/opportunities/project-positions
+    group: India
+    org: IISER Pune
+    location: Pune, India
+    country: IN
+    topics: [life.general]
+    include: "bio|neuro|molecul|life|cell|ecolog|genet|behavio|brain|animal"
+    min_expected: 0
+    verified: "no — the site answered with a server error on 26 December 2026"

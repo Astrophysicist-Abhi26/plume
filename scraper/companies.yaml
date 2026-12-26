@@ -1,0 +1,10 @@
+# Plume: AI-for-biology organisations with a public job-board API. Hundreds of posts are read; only junior research
+# roles (internships, fellowships, research assistants) that touch biology or AI are kept.
+# Find a board's name:  python scraper/doctor.py --probe <slug>
+companies:
+  - {name: Anthropic, ats: greenhouse, slug: anthropic, group: ai, verified: true}
+  - {name: Biohub (Chan Zuckerberg), ats: greenhouse, slug: biohub, group: ai, verified: true}
+  - {name: Isomorphic Labs, ats: greenhouse, slug: isomorphiclabs, group: ai, verified: true}
+  - {name: Lila Sciences, ats: greenhouse, slug: lilasciences, group: ai, verified: true}
+  - {name: Xaira Therapeutics, ats: greenhouse, slug: xairatherapeutics, group: ai, verified: true}
+  - {name: Convergent Research (incl. E11 Bio), ats: lever, slug: convergentresearch, group: ai, verified: true}

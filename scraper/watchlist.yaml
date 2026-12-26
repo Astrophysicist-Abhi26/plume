@@ -1,0 +1,59 @@
+# Positions you want pinned on the site (always shown until the deadline). Faster: the "Add" link in the footer.
+#
+# positions:
+#   - title: PhD in olfactory circuits
+#     url: https://example.org/jobs/123
+#     org: Example University
+#     location: Bonn, Germany
+#     deadline: 2027-01-15
+#     kind: phd              # phd | project | internship | fellowship | scientist
+#     notes: Seen in a mailing list
+positions:
+  - title: "PhD project: Learning-induced tuning of olfactory circuits"
+    url: https://www.findaphd.com/phds/project/learning-induced-tuning-of-olfactory-circuits/?p200926
+    org: University of Leeds, Yorkshire Bioscience DTP
+    location: Leeds, United Kingdom
+    deadline: 2027-01-06
+    kind: phd
+    notes: >-
+      Imaging neurons in the olfactory bulb of mice as they learn odours, with behaviour experiments and computational models. Open to international
+      students, with a small number of full studentships for them. Fill in the expression of interest form by 5 pm UK time. The closest match to your thesis.
+  - title: "International PhD in Neuroscience (INDP), Champalimaud Foundation"
+    url: https://fchampalimaud.org/champalimaud-research/education/indp
+    org: Champalimaud Foundation
+    location: Lisbon, Portugal
+    deadline: 2026-12-30
+    kind: phd
+    notes: >-
+      Fully funded PhD in systems neuroscience with behaviour at its core, up to 5.5 years. Needs a Master's or a four-year bachelor's by September 2027,
+      a CV, a motivation letter and recommendation letters.
+  - title: "ISTA Graduate School, PhD intake 2027"
+    url: https://phd.pages.ist.ac.at/apply/
+    org: Institute of Science and Technology Austria (ISTA)
+    location: Klosterneuburg, Austria
+    deadline: 2027-01-08
+    kind: phd
+    notes: >-
+      One application for neuroscience, evolutionary biology, cell biology and data science, with lab rotations. Bachelor's and Master's students can apply.
+      Closes at 3 pm Vienna time; referees have until 12 January.
+  - title: "Sussex Neuroscience 4-year PhD programme"
+    url: https://www.sussex.ac.uk/research/centres/sussex-neuroscience/phd/4yearphd/applying
+    org: University of Sussex
+    location: Brighton, United Kingdom
+    deadline: 2027-01-11
+    kind: phd
+    notes: Fees and stipend for students of any nationality. Sensory neuroscience and neural circuits of behaviour, with rotations.
+  - title: "Göttingen Neurosciences MSc/PhD programme (IMPRS)"
+    url: https://uni-goettingen.de/en/application/665828.html
+    org: University of Göttingen
+    location: Göttingen, Germany
+    deadline: 2027-01-15
+    kind: phd
+    notes: Neuroscience graduate school. Needs a bachelor's or 120 credits when applying. Choose up to five research groups; two letters by 17 January.
+  - title: "RIKEN CBS Summer Program 2027: neuroscience lab internship or lecture course"
+    url: https://cbs.riken.jp/en/summer/apply.html
+    org: RIKEN Center for Brain Science
+    location: Wako, Japan
+    deadline: 2027-01-08
+    kind: internship
+    notes: Two months in a neuroscience lab (8 June to 5 August) or a week of lectures (5 to 9 July). Closes at 9 am Japan time, 5.30 am in India.

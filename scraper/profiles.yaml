@@ -1,0 +1,127 @@
+# Ranking profiles: one shared database of openings and events, ranked differently per profile.
+# The formula is at the top of scraper/profiles.py and mirrored in docs/score.js.
+# interests: taxonomy node -> weight 0-100 or a level name; the MOST SPECIFIC node listed wins.
+#   top 100 · very_high 85 · high 70 · medium 45 · low 20 · none 0 · avoid -40
+# now: bonus when the advert accepts a Master's or Bachelor's.  short: bonus when it lasts a year or less.
+
+default: sumit
+
+profiles:
+  sumit:
+    label: "Sumit: smell, airflow and mouse behaviour first"
+    blurb: >-
+      PhD positions in sensory and systems neuroscience lead, with olfaction, touch and multisensory work on top. Insect behaviour, cell migration, ageing and AI for biology follow.
+    interests: &sumit
+      neuro: 62
+      neuro.olfaction: top
+      neuro.touch: 94
+      neuro.multisensory: 94
+      neuro.breathing: 86
+      neuro.circuits: 86
+      neuro.behaviour: 82
+      neuro.sensory: 84
+      neuro.cellular: 66
+      neuro.comp: 70
+      neuro.dev: 50
+      neuro.cognitive: 44
+      neuro.disease: 42
+      neuro.general: 64
+      insects: 66
+      insects.pollinators: 82
+      insects.ethology: 82
+      cell: 40
+      cell.migration: 62
+      cell.mechano: 62
+      evo: 38
+      evo.ageing: 48
+      mol: 18
+      mol.epigenetics: 26
+      data: 40
+      data.aibio: 66
+      data.bioinfo: 40
+      life: 26
+    cross_field: 0.18
+    kinds: {phd: 26, internship: 12, project: 12, fellowship: 10, scientist: -8, other: -6, school: 16, workshop: 12, conference: 10, programme: 8, talk: -4}
+    works: {hybrid: 8, wet: 5, dry: 2}
+    regions: {europe: 8, india: 6, north-america: 4, asia-pacific: 6, remote: 4, middle-east: 2, africa: 1, latin-america: 1}
+    now: 8
+    senior: -30
+    needs_phd: -60
+    visa: {sponsors: 6, restricted: -30}
+    cv: 22
+    search: &search
+      terms: ["PhD olfaction", "PhD sensory neuroscience", "PhD systems neuroscience mouse behaviour", "PhD mechanosensation", "PhD multisensory integration", "PhD neuroethology insects", "PhD cell migration biophysics",
+              "research assistant neuroscience", "neuroscience internship"]
+      places: ["Europe", "Germany", "United Kingdom", "Switzerland", "Netherlands", "France", "India", "United States", "Japan"]
+
+  phd-only:
+    label: "PhD positions only"
+    blurb: Doctoral positions rise and everything else sinks. Good for a weekly check.
+    interests: *sumit
+    cross_field: 0.18
+    kinds: {phd: 45, internship: -40, project: -35, fellowship: 0, scientist: -45, other: -40, school: -20, workshop: -25, conference: -25, programme: -20, talk: -40}
+    regions: {europe: 8, india: 6, north-america: 4, asia-pacific: 6}
+    senior: -30
+    needs_phd: -60
+    visa: {sponsors: 6, restricted: -35}
+    cv: 24
+    search: *search
+
+  before-phd:
+    label: "Before the PhD: internships, research posts, schools"
+    blurb: For the months between the thesis and a PhD. Research assistant posts, internships and summer schools come first.
+    interests: *sumit
+    cross_field: 0.18
+    kinds: {phd: -25, internship: 36, project: 34, fellowship: 14, scientist: 0, other: 0, school: 28, workshop: 16, conference: 4, programme: 10, talk: -8}
+    works: {hybrid: 8, wet: 6, dry: 2}
+    regions: {india: 12, europe: 6, north-america: 3, asia-pacific: 8, remote: 8}
+    now: 14
+    short: 8
+    senior: -35
+    needs_phd: -60
+    visa: {sponsors: 6, restricted: -30}
+    cv: 18
+    search:
+      terms: ["research assistant neuroscience", "junior research fellow neuroscience", "project associate mouse behaviour", "pre-doctoral researcher neuroscience", "neuroscience internship", "post-baccalaureate neuroscience"]
+      places: ["India", "Bengaluru", "Pune", "Europe", "United States", "Japan"]
+
+  smell-touch:
+    label: "Strictly smell, touch and the senses"
+    blurb: Only sensory neuroscience scores well.
+    interests: {neuro.olfaction: top, neuro.touch: 90, neuro.multisensory: 92, neuro.sensory: 74, neuro.breathing: 72, insects.ethology: 45, insects.pollinators: 45, neuro.circuits: 34, neuro.behaviour: 30, neuro: 10}
+    cross_field: 0.08
+    kinds: {phd: 14, internship: 8, project: 8, school: 10, workshop: 10, conference: 10}
+    senior: -30
+    needs_phd: -60
+    visa: {restricted: -30}
+    cv: 24
+    search: *search
+
+  ai-neuro:
+    label: "Computation and AI for the brain"
+    blurb: Computational neuroscience, NeuroAI, tracking animals with deep learning, and data-heavy PhDs.
+    interests: {neuro.comp: top, data.aibio: 96, data.ml: 66, data.bioinfo: 60, data.imaging: 62, data.stats: 50, data: 55, neuro.olfaction: 66, neuro.multisensory: 62, neuro.circuits: 60, neuro.behaviour: 55, neuro: 44, insects.ethology: 45, cell.mechano: 38, life: 12}
+    cross_field: 0.35
+    kinds: {phd: 22, internship: 18, project: 10, fellowship: 14, school: 22, workshop: 12, conference: 6, programme: 10, talk: -2}
+    works: {dry: 16, hybrid: 12}
+    sectors: {ai: 10}
+    now: 8
+    senior: -30
+    needs_phd: -60
+    visa: {sponsors: 6, restricted: -30}
+    cv: 8
+    search:
+      terms: ["PhD computational neuroscience", "PhD NeuroAI", "PhD machine learning animal behaviour", "PhD neural data analysis", "AI for biology internship"]
+      places: ["Europe", "Germany", "United Kingdom", "United States", "Remote"]
+
+  explore:
+    label: "Explore all of biology"
+    blurb: Every field counts about the same, for browsing beyond neuroscience.
+    interests: {neuro: 70, insects: 70, cell: 70, evo: 70, mol: 64, data: 60, life: 58}
+    cross_field: 0.2
+    kinds: {phd: 20, internship: 12, project: 10, fellowship: 10, school: 12, workshop: 10, conference: 8, programme: 8, talk: -4}
+    now: 6
+    senior: -20
+    needs_phd: -50
+    visa: {sponsors: 4, restricted: -20}
+    cv: 4

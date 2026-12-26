@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plume">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Plume · openings and events for Sumit</title>
+<meta name="description" content="PhD positions, research posts, internships and events in neuroscience and behaviour, collected every morning.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b2a33">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Familjen+Grotesk:wght@500..700&family=Figtree:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="meadow" aria-hidden="true"></canvas>
+<canvas id="burst" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Plume home"><img src="icon.svg" alt="" width="38" height="38"><span class="wordmark">Plume</span></a>
+  <div class="controls">
+    <label class="profile"><span>Rank for</span> <select id="profile" aria-label="Ranking profile"></select></label>
+    <button id="tune-btn" class="btn ghost" aria-expanded="false" aria-controls="tune">Tune</button>
+    <button id="theme-btn" class="btn ghost icon" aria-label="Change theme">◐</button>
+    <a id="appbtn" class="btn" href="#" hidden>Android app</a>
+  </div>
+</header>
+
+<div id="tune" class="tune" hidden>
+  <div class="tune-head"><b>Tune this ranking</b> <span class="muted">Saved in this browser only.</span>
+    <button class="link" id="tune-reset">Reset</button> <button class="link" id="tune-close">Close</button></div>
+  <div id="tune-body"></div>
+</div>
+
+<section class="hero" aria-label="Today for Sumit">
+  <div class="hero-text">
+    <h1 id="hello">Hello, Sumit!</h1>
+    <p id="today" class="today">Sniffing the air…</p>
+    <div id="discs" class="discs" role="group" aria-label="Quick searches"></div>
+    <p id="status" class="status"></p>
+  </div>
+  <figure class="stage">
+    <div class="bulb">
+      <canvas id="ring" width="880" height="880" aria-hidden="true"></canvas>
+      <button id="portrait" type="button" aria-label="Sumit's avatar. Tap for a one-liner."><img src="sumit.svg" width="440" height="440" alt="Cartoon of a young scientist with wavy dark hair and lab goggles, in an orange hoodie, with a white mouse on his shoulder and a butterfly landing on his finger"></button>
+    </div>
+    <p id="quip" class="quip" aria-live="polite"></p>
+    <figcaption>A pretend olfactory bulb, one sniff at a time<small id="counts" class="muted"></small></figcaption>
+  </figure>
+</section>
+
+<section class="next" aria-labelledby="next-h"><h2 id="next-h">Next deadlines</h2><div id="next"></div></section>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="phds">PhD positions</button>
+  <button role="tab" data-tab="before">Internships &amp; posts</button>
+  <button role="tab" data-tab="events">Events</button>
+  <button role="tab" data-tab="ai">AI &amp; brain</button>
+  <button role="tab" data-tab="programmes">Programmes</button>
+  <button role="tab" data-tab="tracker">My tracker <span id="tcount" class="count"></span></button>
+  <button role="tab" data-tab="search">Search elsewhere</button>
+  <button role="tab" data-tab="sources">Sources</button>
+</nav>
+
+<main>
+  <section id="view-positions" class="view">
+    <aside id="filters" class="filters" aria-label="Filters"></aside>
+    <div class="results">
+      <h2 id="listhead"></h2>
+      <p id="listsub" class="muted"></p>
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Search title, institute, place or topic" aria-label="Search openings">
+        <select id="sort" aria-label="Sort by">
+          <option value="match">Best match</option><option value="deadline">Deadline soonest</option>
+          <option value="newest">Newest</option><option value="org">Institute A–Z</option>
+        </select>
+        <button id="ftoggle" class="btn ghost" aria-controls="filters">Filters</button>
+      </div>
+      <p id="count" aria-live="polite"></p>
+      <div id="list"></div>
+      <button id="more" class="btn ghost" hidden>Show more</button>
+      <div id="extra"></div>
+    </div>
+  </section>
+
+  <section id="view-events" class="view" hidden>
+    <h2>Conferences, workshops, schools and talks</h2>
+    <div class="toolbar">
+      <input id="eq" type="search" placeholder="Search events" aria-label="Search events">
+      <select id="esort" aria-label="Sort events by"><option value="date">By date</option><option value="match">Best match</option><option value="deadline">Deadline soonest</option></select>
+    </div>
+    <div id="echips" class="chips" role="group" aria-label="Event filters"></div>
+    <p id="ecount" aria-live="polite"></p>
+    <div id="events"></div>
+  </section>
+
+  <section id="view-tracker" class="view" hidden>
+    <h2>My tracker</h2>
+    <p class="muted">Kept on this device only. Nothing is uploaded. “Export backup” keeps a copy or moves it to another device.</p>
+    <div class="row">
+      <button class="btn" id="ics">Add deadlines to my calendar</button>
+      <button class="btn ghost" id="export">Export backup</button>
+      <label class="btn ghost">Import backup <input type="file" id="import" accept="application/json,.json" hidden></label>
+    </div>
+    <div id="board" class="board"></div>
+    <form id="add-form" class="panel">
+      <h3>Add something by hand</h3>
+      <div class="grid2">
+        <label>Title <input name="title" required></label>
+        <label>Link <input name="url" type="url" placeholder="https://"></label>
+        <label>Institute <input name="org"></label>
+        <label>Place <input name="location"></label>
+        <label>Deadline <input name="deadline" type="date"></label>
+        <label>Notes <input name="notes"></label>
+      </div>
+      <button class="btn" type="submit">Add to tracker</button>
+      <p class="muted">To put it on the site itself, use <a id="addpos-link" href="#">Add an opening or event</a> on GitHub.</p>
+    </form>
+  </section>
+
+  <section id="view-programmes" class="view" hidden><div id="programmes"></div></section>
+  <section id="view-search" class="view" hidden><div id="search"></div></section>
+  <section id="view-sources" class="view" hidden><div id="sources"></div></section>
+</main>
+
+<section class="bench" aria-labelledby="bench-h">
+  <div class="bench-text">
+    <h2 id="bench-h">Is a sniff a smell, a breeze, or both?</h2>
+    <p>Sixteen toy neurons listen to an odour and to the push of air that carries it. Change the mix and watch when they fire.</p>
+    <div class="seg" role="group" aria-label="Breathing">
+      <button data-breath="3" aria-pressed="true">Calm breathing <small>3 breaths a second</small></button>
+      <button data-breath="8" aria-pressed="false">Sniffing <small>8 a second</small></button>
+    </div>
+    <label class="slider">Odour <output id="odourout"></output><input id="odour" type="range" min="0" max="100" value="60" aria-label="Odour strength"></label>
+    <label class="slider">Air pressure <output id="airout"></output><input id="air" type="range" min="0" max="100" value="45" aria-label="Air pressure"></label>
+    <label class="opt"><input id="mech" type="checkbox" checked><span>Neurons can feel the airflow</span></label>
+    <p id="verdict" class="verdict" aria-live="polite"></p>
+  </div>
+  <canvas id="spikes" role="img" aria-label="Simulated breathing trace above the spikes of sixteen toy neurons over two seconds"></canvas>
+</section>
+
+<footer>
+  <p>A plume of scent breaks into threads and gaps, and the animal that keeps following it finds the source. This page follows faint traces of opportunities.
+  It reads public adverts and calendars every morning and respects each site’s robots.txt. Always check the details on the original page.</p>
+  <p>Made for Sumit by Abhishek. The animations are drawings and toy models, not data.</p>
+  <nav><a id="repo-link" href="https://github.com/">How it works</a><a id="addpos-foot" href="#">Add an opening or event</a><a id="app-link" href="#">Android app</a><button id="ios-link" class="link" type="button">iPhone app</button></nav>
+</footer>
+<dialog id="ios" aria-labelledby="ios-h">
+  <h2 id="ios-h">Plume on your iPhone</h2>
+  <p>No App Store needed. It gets its own icon and opens full screen, like any other app.</p>
+  <ol>
+    <li>Open this page in <b>Safari</b>.</li>
+    <li>Tap <b>Share</b>, the square with an arrow. On newer iPhones it is behind the <b>•••</b> button.</li>
+    <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+    <li>If you see <b>Open as Web App</b>, leave it on. Tap <b>Add</b>.</li>
+  </ol>
+  <p class="muted">Start your tracker after this step: the app and Safari keep separate lists.</p>
+  <button id="ios-close" class="btn" type="button">Got it</button>
+</dialog>
+
+<script src="score.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

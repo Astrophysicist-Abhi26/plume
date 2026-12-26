@@ -1,0 +1,65 @@
+// Clicks through the whole site in a headless DOM and fails on any script error.
+//   npm install jsdom@24
+//   python scraper/scrape.py --offline --out /tmp/jobs.json
+//   node tests/ui/ui_smoke.js /tmp/jobs.json
+const fs = require("fs"), path = require("path"), { JSDOM, VirtualConsole } = require("jsdom");
+const DOCS = path.join(__dirname, "..", "..", "docs"), read = (f) => fs.readFileSync(path.join(DOCS, f), "utf8");
+const data = JSON.parse(fs.readFileSync(process.argv[2] || path.join(DOCS, "jobs.json"), "utf8")), errors = [], vc = new VirtualConsole();
+vc.on("jsdomError", (e) => { if (!/Not implemented/.test(e.message)) errors.push(e.message); });
+vc.on("error", (e) => errors.push(String(e)));
+const dom = new JSDOM(read("index.html").replace(/<script src="[^"]+"><\/script>/g, ""), { url: "https://example.org/plume/", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: vc });
+const w = dom.window, d = w.document;
+const RealDate = w.Date, T0 = RealDate.parse("2026-12-26T09:00:00");
+w.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super(T0); } static now() { return T0; } };
+w.fetch = async () => ({ ok: true, json: async () => JSON.parse(JSON.stringify(data)) });
+for (const f of ["score.js", "scene.js", "app.js"]) w.eval(read(f));
+const $ = (s) => d.querySelector(s), $$ = (s) => [...d.querySelectorAll(s)], tick = (n = 30) => new Promise((r) => setTimeout(r, n));
+const ok = (c, m) => { if (c) console.log("  ok  " + m); else errors.push("FAIL: " + m); };
+const click = async (el) => { el.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); await tick(); };
+const change = async (el, v) => { if (v !== undefined) el.value = v; el.dispatchEvent(new w.Event("change", { bubbles: true })); await tick(); };
+const type = async (el, v) => { el.value = v; el.dispatchEvent(new w.Event("input", { bubbles: true })); await tick(220); };
+const tab = (t) => click($(`.tabs [data-tab="${t}"]`)), cards = () => $$("#list .job"), job = (el) => data.jobs.find((j) => j.id === el.dataset.id);
+(async () => {
+  await tick(60);
+  ok(/Sumit/.test($("#hello").textContent) && /PhD adverts are open/.test($("#today").textContent), "hero greets him and sums up the day");
+  await click($("#ios-link")); ok($("#ios").hasAttribute("open") && /Add to Home Screen/.test($("#ios").textContent), "the iPhone steps open"); await click($("#ios-close")); ok(!$("#ios").hasAttribute("open"), "and close");
+  ok(!$("#portrait").hidden && $("#portrait img").getAttribute("src") === "sumit.svg", "his avatar is shown");
+  const q0 = $("#quip").textContent; await click($("#portrait")); ok(q0 && $("#quip").textContent !== q0, "tapping the avatar changes the line");
+  const n0 = cards().length;
+  ok(n0 >= 8 && cards().every((c) => job(c).kind === "phd"), `PhD tab (${n0} cards)`);
+  ok(/olfact/i.test(cards()[0].textContent) && /Why \d+/.test(cards()[0].textContent), "an olfaction PhD leads, with its reasons");
+  ok($$("#extra .fcard").length === data.programmes.filter((p) => ["phd", "labs"].includes(p.kind)).length && /Labs worth writing to/.test($("#extra").textContent), "graduate programmes and labs follow the list");
+  const due = $$("#next .due-card"); ok(due.length >= 6 && /INDP/.test(due[0].textContent) && new Set(due.map((x) => x.href)).size === due.length, "next deadlines, nearest first, none twice");
+  await click($('#discs [data-preset="senses"]'));
+  ok(cards().length > 0 && cards().length < n0 && cards().every((c) => job(c).topics.some((t) => /olfaction|touch|multisensory|sensory|breathing/.test(t))), "quick pick filters to the senses");
+  await click($('#filters [data-act="reset"]'));
+  await type($("#q"), "olfactory leeds"); ok(cards().length === 1, "search works"); await type($("#q"), "");
+  await change($("#sort"), "deadline"); const dl = cards().map((c) => job(c).deadline).filter(Boolean); ok(dl.join() === [...dl].sort().join(), "deadline sort is in order"); await change($("#sort"), "match");
+  const nv = $('#filters [data-f="novisa"]'); nv.checked = true; await change(nv); ok(cards().length === n0 - data.jobs.filter((j) => j.kind === "phd" && j.visa === "restricted").length, "posts that exclude Indians can be hidden"); await click($('#filters [data-act="reset"]'));
+  await click(cards()[0].querySelector('[data-act="track"]')); ok($("#tcount").textContent === "1", "tracking an opening");
+  const hid = cards()[1].dataset.id; await click(cards()[1].querySelector('[data-act="hide"]')); ok(!cards().some((c) => c.dataset.id === hid), "hiding an opening");
+  await change($("#profile"), "ai-neuro"); await tab("ai"); ok(/AI and the brain/.test($("#listhead").textContent) && /AI and data events/.test($("#extra").textContent), "AI tab"); await change($("#profile"), "sumit");
+  await tab("before"); ok(cards().length >= 3 && cards().every((c) => job(c).kind !== "phd") && /May need NET or GATE/.test($("#list").textContent) && /RIKEN/.test($("#extra").textContent), "internships and posts, with the exam note");
+  await click($('[data-pid="riken"] [data-act="track-p"]')); ok(JSON.parse(w.localStorage.getItem("pl.tracker"))["p-riken"].deadline === "2027-01-08", "tracking a programme keeps its deadline");
+  await tab("events"); const ev = $$("#events .event").length; ok(ev >= 15 && $$("#events .month").length >= 5, `events timeline (${ev})`);
+  await click($('#echips [data-ek="mine"]')); ok($$("#events .event").length < ev && $$("#events .event").length > 2, "senses and insects only"); await click($('#echips [data-ek="mine"]'));
+  await click($('#echips [data-ev="india"]')); ok($$("#events .event").length >= 3, "events in India"); await click($('#echips [data-ek="where"][data-ev="all"]'));
+  const x = $$("#events .event").find((e) => /AChemS 2027/.test(e.textContent)); ok(x && /Abstracts by/.test(x.textContent) && /12 Jan 2027/.test(x.textContent), "AChemS with its abstract deadline");
+  await click(x.querySelector('[data-act="track"]')); ok($("#tcount").textContent === "3", "tracking an event");
+  await tab("programmes"); ok($$("#programmes .fcard").length === data.programmes.length, "all programmes shown");
+  await tab("tracker"); ok($$("#board .tcard").length === 3, "tracker shows everything");
+  await change($('#board [data-t="status"]'), "applied"); ok($$("#board .col")[2].querySelector(".tcard"), "status moves the card");
+  const f = $("#add-form"); f.querySelector("[name=title]").value = "Email from a group leader"; f.dispatchEvent(new w.Event("submit", { bubbles: true, cancelable: true })); await tick(); ok($$("#board .tcard").length === 4, "adding by hand");
+  let ics = ""; w.URL.createObjectURL = (b) => { const r = new w.FileReader(); r.onload = () => (ics = r.result); r.readAsText(b); return "blob:x"; }; w.URL.revokeObjectURL = () => {};
+  await click($("#ics")); await tick(60); ok(/Deadline: AChemS 2027/.test(ics) && /DTSTART;VALUE=DATE:20270428/.test(ics) && /DTEND;VALUE=DATE:20270502/.test(ics), "calendar file has deadlines and the meeting itself");
+  await tab("search"); ok($$("#search .lcard").length === 10, "search elsewhere");
+  await tab("sources"); ok($$("#sources tbody tr").length === data.health.length, "sources table");
+  await tab("phds"); const sc = () => w.Plume.state.jobs.filter((j) => j.region === "europe")[0]._s, before = sc();
+  await click($("#tune-btn")); await type($('[data-tune="regions.europe"]'), "-60"); ok(sc() < before, `tuning lowers Europe (${before} to ${sc()})`); await click($("#tune-reset")); await tick(120); ok(sc() === before, "reset puts it back");
+  const Q = w.Scene.simulate, R = (o, a) => Q(o, a, 3, 20, 5).reduce((n, s) => n + s.length, 0), base = R(0, 0);
+  ok(R(0.6, 0) > 2 * base && R(0, 0.45) > 2 * base, "toy neurons answer to odour alone and to air alone");
+  ok(R(0.6, 0.45) > R(0.6, 0) && R(0.6, 0.45) - base < R(0.6, 0) - base + R(0, 0.45) - base, "together they give more than either, and less than the sum");
+  ok(w.Scene.locking(Q(0, 0.6, 3, 20, 5), 3) > 0.4 && w.Scene.locking(Q(0, 0, 3, 20, 5), 3) < 0.15, "spikes follow the breath only when there is something to follow");
+  $("#mech").checked = false; $("#odour").value = "0"; w.Scene.bench(); ok(/Almost nothing/.test($("#verdict").textContent), "switching the airflow sense off silences clean air");
+  console.log(errors.length ? "\n" + errors.join("\n") : "\nAll checks passed, no script errors."); process.exit(errors.length ? 1 : 0);
+})();
