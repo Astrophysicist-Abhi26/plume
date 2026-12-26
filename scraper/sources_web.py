@@ -149,6 +149,12 @@ def _slug_name(slug):
 _POSTED = re.compile(r"(?:posted|published|placed)(?: on)?:?\s*(.{6,30})", re.I)
 
 
+def _near_deadline(text):
+    """"Deadline 26 December", with the year left out."""
+    m = re.search(r"deadline:?\s+(\d{1,2})\s+([A-Za-z]{3,9})\b(?!,?\s*20\d\d)", text or "", re.I)
+    return ww_date(f"{m.group(2)} {m.group(1)}") if m else None
+
+
 def fetch_links(src):
     link_rx = re.compile(src["href"])
     org_rx = re.compile(src["org_from_href"]) if src.get("org_from_href") else None
@@ -162,6 +168,9 @@ def fetch_links(src):
             errors.append(e)
             continue
         for bad in soup(_CHROME):
+            # Inside a card, <header> holds the title and <aside> the place and deadline.
+            if bad.name in ("header", "aside") and bad.find_parent("article"):
+                continue
             bad.decompose()
         for a in soup.find_all("a", href=True):
             href = urljoin(url, a["href"]).split("#")[0]
@@ -188,7 +197,7 @@ def fetch_links(src):
             out.append(posting(
                 title, href, src["name"], org=org, location=country_name(where["country"]) if where["country"] else "",
                 description=text.replace(title, " ", 1), posted=posted,
-                deadline=C.deadline_from_text(text, dayfirst), hints=hints_of(src)))
+                deadline=C.deadline_from_text(text, dayfirst) or _near_deadline(text), hints=hints_of(src)))
     if errors and len(errors) == len(urls):
         raise errors[0]
     return out
@@ -373,6 +382,8 @@ def fetch_fens(src):
             except Exception:                        # noqa: BLE001 - keep the row without its details
                 pass
         kind = next((k for rx, k in _FENS_KIND if rx.search(f.get("Position", ""))), None)
+        if re.match(r"https?://", title):            # some adverts are listed under a web address
+            title = ", ".join(x for x in (f.get("Position") or "Position", f.get("Institution") or org) if x)
         out.append(posting(title, href, src["name"], org=f.get("Institution") or org, location=", ".join(x for x in (f.get("City"), f.get("Country")) if x),
                            description=" ".join(x for x in (f.get("Contract Length") and f"Contract length: {f['Contract Length']}.", f.get("Description")) if x)[:8000],
                            deadline=C.parse_date(f.get("Deadline")), hints={**hints_of(src), **({"kind": kind} if kind else {})}))

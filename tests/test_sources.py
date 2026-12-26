@@ -1,3 +1,4 @@
+from bs4 import BeautifulSoup
 import events as EV
 import sources_web as W
 from sources_feeds import fetch_rss
@@ -53,3 +54,17 @@ def test_added_by_hand(fake_http):
     got = fetch_issues("example/plume")
     assert [(j["title"], j["hints"]["kind"], j["deadline"]) for j in got] == [("Visiting student, odour learning", "internship", "2027-02-28")]
     assert [e["title"] for e in EV.run({"name": "x", "kind": "issues"})] == ["Olfaction workshop"]
+
+
+def test_card_titles_in_a_header_are_read(fake_http):
+    jobs = W.fetch_links({"name": "IB jobs", "url": "https://indiabioscience.org/jobs", "href": r"indiabioscience\.org/orgs/[^/]+/jobs/[^/?#]+"})
+    j = [j for j in jobs if "olfaction" in j["title"]]
+    assert j and j[0]["title"] == "Project Associate, olfaction lab" and j[0]["deadline"] == "2027-01-30"
+
+
+def test_fens_advert_listed_under_a_web_address(monkeypatch):
+    listing = '<table><tr><td><a href="/careers/job-market/job/1/">https://orcid.org/0000-0000</a></td><td>University X</td></tr></table>'
+    advert = "<main><p>Position: Ph.D. Student</p><p>Institution: University of Bonn</p><p>Deadline: 31 January 2027</p></main>"
+    monkeypatch.setattr(W, "_soup", lambda url, src: BeautifulSoup(advert if "/job/" in url else listing, "html.parser"))
+    jobs = W.fetch_fens({"name": "FENS", "url": "https://www.fens.org/careers/job-market", "max_pages": 1})
+    assert jobs[0]["title"] == "Ph.D. Student, University of Bonn"
